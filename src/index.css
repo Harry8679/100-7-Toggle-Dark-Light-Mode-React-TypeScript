@@ -1,50 +1,16 @@
 @import "tailwindcss";
 
-/* Configuration du dark mode */
+/* ⚠️ Configuration OBLIGATOIRE pour dark mode Tailwind v4 */
+@theme {
+  --color-scheme: light dark;
+}
+
+/* Activer le dark mode avec la classe 'dark' */
+@variant dark (&:where(.dark, .dark *));
+
 @layer base {
-  :root {
-    color-scheme: light dark;
-  }
-  
-  html.dark {
-    color-scheme: dark;
-  }
-  
   body {
     @apply antialiased;
-  }
-}
-
-/* Transitions globales pour le thème - DÉSACTIVÉ pour éviter les conflits */
-/* Retire cette partie si elle est présente */
-/* 
-@layer base {
-  * {
-    @apply transition-colors duration-300;
-  }
-}
-*/
-
-/* Variables CSS pour les variantes de thème */
-@layer base {
-  [data-theme-variant="default"] {
-    --primary-color: theme('colors.blue.500');
-  }
-  
-  [data-theme-variant="blue"] {
-    --primary-color: theme('colors.blue.600');
-  }
-  
-  [data-theme-variant="purple"] {
-    --primary-color: theme('colors.purple.600');
-  }
-  
-  [data-theme-variant="green"] {
-    --primary-color: theme('colors.green.600');
-  }
-  
-  [data-theme-variant="orange"] {
-    --primary-color: theme('colors.orange.600');
   }
 }
 
@@ -54,15 +20,27 @@
 }
 
 ::-webkit-scrollbar-track {
-  @apply bg-gray-200 dark:bg-gray-700;
+  background: #f1f1f1;
   border-radius: 10px;
+}
+
+.dark ::-webkit-scrollbar-track {
+  background: #374151;
 }
 
 ::-webkit-scrollbar-thumb {
-  @apply bg-gray-400 dark:bg-gray-500;
+  background: #9ca3af;
   border-radius: 10px;
 }
 
+.dark ::-webkit-scrollbar-thumb {
+  background: #6b7280;
+}
+
 ::-webkit-scrollbar-thumb:hover {
-  @apply bg-gray-500 dark:bg-gray-400;
+  background: #6b7280;
+}
+
+.dark ::-webkit-scrollbar-thumb:hover {
+  background: #9ca3af;
 }
