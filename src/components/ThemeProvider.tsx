@@ -77,6 +77,7 @@ export const ThemeProvider = ({
 
     window.addEventListener('keydown', handleKeyDown);
     return () => window.removeEventListener('keydown', handleKeyDown);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [theme]);
 
   const setTheme = useCallback((newTheme: ThemeMode) => {
